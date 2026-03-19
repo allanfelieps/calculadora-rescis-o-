@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Rescisão Trabalhista</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>💰 Calculadora de Rescisão</h2>
+
+  <input type="number" id="salario" placeholder="Salário (R$)">
+  <input type="number" id="meses" placeholder="Tempo na empresa (meses)">
+
+  <select id="tipo">
+    <option value="sem_justa">Sem justa causa</option>
+    <option value="pedido">Pedido de demissão</option>
+  </select>
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+  let salario = parseFloat(document.getElementById('salario').value);
+  let meses = parseFloat(document.getElementById('meses').value);
+  let tipo = document.getElementById('tipo').value;
+
+  if (!salario || !meses) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  let ferias = salario * (meses / 12);
+  let decimo = salario * (meses / 12);
+  let fgts = salario * 0.08 * meses;
+  let multa = tipo === "sem_justa" ? fgts * 0.4 : 0;
+
+  let total = ferias + decimo + fgts + multa;
+
+  document.getElementById('resultado').innerHTML =
+    "Valor estimado: R$ " + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
