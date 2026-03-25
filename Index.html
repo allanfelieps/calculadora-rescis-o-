@@ -1,85 +1,150 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Calculadora de Rescisão Trabalhista</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      text-align: center;
-      padding: 20px;
-    }
-    .container {
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      max-width: 400px;
-      margin: auto;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    input, select, button {
-      width: 100%;
-      padding: 10px;
-      margin-top: 10px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
-    button {
-      background: #28a745;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #218838;
-    }
-    .resultado {
-      margin-top: 20px;
-      font-size: 18px;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rescisão Fácil - Calculadora de Rescisão Trabalhista</title>
+
+<meta name="description" content="Calcule sua rescisão trabalhista online de forma simples e rápida com a Rescisão Fácil. Simulador gratuito.">
+<meta name="keywords" content="rescisão trabalhista, cálculo de rescisão, simulador de rescisão">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f7fb;
+}
+
+.header {
+  background: #2d6cdf;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.header p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #2d6cdf;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1c4fb5;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #eaf2ff;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 12px;
+  color: #777;
+}
+</style>
 </head>
+
 <body>
 
+<div class="header">
+  <h1>Rescisão Fácil</h1>
+  <p>Saiba agora como calcular sua rescisão trabalhista de forma simples e rápida</p>
+</div>
+
 <div class="container">
-  <h2>💰 Calculadora de Rescisão</h2>
 
-  <input type="number" id="salario" placeholder="Salário (R$)">
-  <input type="number" id="meses" placeholder="Tempo na empresa (meses)">
+  <label>Salário (R$)</label>
+  <input type="number" id="salario">
 
-  <select id="tipo">
-    <option value="sem_justa">Sem justa causa</option>
-    <option value="pedido">Pedido de demissão</option>
+  <label>Tempo de empresa (meses)</label>
+  <input type="number" id="tempo">
+
+  <label>Motivo da demissão</label>
+  <select id="motivo">
+    <option value="sem">Sem justa causa</option>
+    <option value="com">Com justa causa</option>
   </select>
 
-  <button onclick="calcular()">Calcular</button>
+  <button onclick="calcular()">Calcular Rescisão</button>
 
-  <div class="resultado" id="resultado"></div>
+  <div class="result" id="resultado"></div>
+
+</div>
+
+<div class="footer">
+  © 2026 Rescisão Fácil - Simulador Informativo
 </div>
 
 <script>
 function calcular() {
-  let salario = parseFloat(document.getElementById('salario').value);
-  let meses = parseFloat(document.getElementById('meses').value);
-  let tipo = document.getElementById('tipo').value;
+  let salario = parseFloat(document.getElementById("salario").value);
+  let tempo = parseFloat(document.getElementById("tempo").value);
+  let motivo = document.getElementById("motivo").value;
 
-  if (!salario || !meses) {
-    alert("Preencha todos os campos!");
+  if (!salario || !tempo) {
+    document.getElementById("resultado").innerText = "Preencha todos os campos.";
     return;
   }
 
-  let ferias = salario * (meses / 12);
-  let decimo = salario * (meses / 12);
-  let fgts = salario * 0.08 * meses;
-  let multa = tipo === "sem_justa" ? fgts * 0.4 : 0;
+  let valor = 0;
 
-  let total = ferias + decimo + fgts + multa;
+  if (motivo === "sem") {
+    valor = salario + (salario * 0.4) + (tempo * (salario / 12));
+  } else {
+    valor = salario;
+  }
 
-  document.getElementById('resultado').innerHTML =
-    "Valor estimado: R$ " + total.toFixed(2);
+  document.getElementById("resultado").innerText =
+    "Valor estimado da rescisão: R$ " + valor.toFixed(2);
 }
 </script>
 
